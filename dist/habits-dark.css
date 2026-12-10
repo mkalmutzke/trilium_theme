@@ -472,7 +472,34 @@ body {
     font-weight: 600;
 }
 
-/* Cards / dialogs: the app's 18px card radius and soft drop shadow. */
+/* Note tree: hierarchy guides. Every expanded note draws a thin line down
+   from its chevron along its children; the branch that holds the selected
+   note is traced in amber. The indent grows from 10px to 18px so the line
+   sits right under the parent's chevron (16px in) without touching the
+   children's row backgrounds. */
+:is(#left-pane, .tree-popup-sidebar) ul.fancytree-container ul {
+    --habits-tree-indent: 18px;
+    position: relative;
+    padding-inline-start: var(--habits-tree-indent);
+}
+
+:is(#left-pane, .tree-popup-sidebar) ul.fancytree-container ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 10px;
+    inset-inline-start: 15px;
+    width: 1px;
+    border-radius: 1px;
+    background: var(--habits-tree-guide, #45413a);
+    pointer-events: none;
+}
+
+:is(#left-pane, .tree-popup-sidebar) ul.fancytree-container ul:has(.fancytree-active)::before {
+    --habits-tree-guide: rgb(198 138 61 / 0.85);
+}
+
+ the app's 18px card radius and soft drop shadow. */
 .modal .modal-content {
     border-radius: var(--habits-radius);
     box-shadow: var(--habits-shadow-pop);

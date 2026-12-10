@@ -4,9 +4,9 @@ A modern dark theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) 
 
 ![Habits Dark: a text note](screenshots/note.png)
 
-| Options → Appearance | Jump to note |
-| --- | --- |
-| ![Options](screenshots/options.png) | ![Dialog](screenshots/dialog.png) |
+| Options → Appearance | Jump to note | Note tree (2×) |
+| --- | --- | --- |
+| ![Options](screenshots/options.png) | ![Dialog](screenshots/dialog.png) | ![Note tree with hierarchy guides](screenshots/tree.png) |
 
 ## How it is built
 
@@ -30,6 +30,8 @@ The theme follows Trilium's own [theme development guide](https://github.com/Tri
 | `--habits-teal` | `#4fa6c4` | links, mono section labels |
 | `--habits-success` | `#5fbf86` | done to-dos and task checkboxes |
 | `--habits-coral` / `--habits-gold` / `--habits-violet` | `#ff7a59` / `#f2c14e` / `#a796f7` | errors, highlights, relations |
+
+In the note tree, each expanded note draws a thin guide line under its chevron down along its children, and the path to the selected note is traced in amber.
 
 The radii (18px cards, 12px controls, pill-shaped search), the soft card shadows, the outlined "ghost" secondary buttons and the amber primary buttons that lift on hover are all taken from the habit app's stylesheets.
 
