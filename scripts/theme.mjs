@@ -57,6 +57,18 @@ export function themeNotes() {
         ],
       },
       {
+        key: 'breadcrumbs',
+        title: 'Breadcrumbs',
+        type: 'code',
+        mime: 'application/javascript;env=frontend',
+        content: readFileSync(new URL('src/breadcrumbs.js', root), 'utf8'),
+        attributes: [
+          { type: 'label', name: 'widget', value: '' },
+          { type: 'label', name: 'position', value: 'top' },
+          { type: 'label', name: 'iconClass', value: 'bx bx-dots-horizontal-rounded' },
+        ],
+      },
+      {
         key: 'fonts',
         title: 'Fonts',
         type: 'book',

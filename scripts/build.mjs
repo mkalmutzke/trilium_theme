@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { zip } from './lib/zip.mjs'
 import { pkg, themeNotes } from './theme.mjs'
 
-const EXTENSIONS = { 'text/css': 'css', 'text/plain': 'txt' }
+const EXTENSIONS = { 'text/css': 'css', 'text/plain': 'txt', 'application/javascript;env=frontend': 'js' }
 
 /** Stable 12-character note ids, so every build of the same version is identical. */
 const noteId = (key) => 'hab' + createHash('sha256').update(key).digest('base64url').replace(/[-_]/g, 'x').slice(0, 9)

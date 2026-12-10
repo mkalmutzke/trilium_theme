@@ -8,6 +8,8 @@ A modern dark theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) 
 | --- | --- | --- |
 | ![Options](screenshots/options.png) | ![Dialog](screenshots/dialog.png) | ![Note tree with hierarchy guides](screenshots/tree.png) |
 
+![Breadcrumb bar at the top of the note (2×)](screenshots/breadcrumbs.png)
+
 ## How it is built
 
 The theme follows Trilium's own [theme development guide](https://github.com/TriliumNext/Trilium/tree/HEAD/docs/User%20Guide/User%20Guide/Theme%20development):
@@ -33,6 +35,28 @@ The theme follows Trilium's own [theme development guide](https://github.com/Tri
 
 In the note tree, each expanded note draws a thin guide line under its chevron down along its children, and the path to the selected note is traced in amber.
 
+## Breadcrumb bar
+
+The theme ships with a **Breadcrumbs** widget: a breadcrumb bar at the top of the note area that replaces Trilium's breadcrumb in the bottom status bar, which the theme CSS hides.
+
+- **Look:** round back / forward buttons, a home pill, then one pill per note with its icon. The current note is the raised pill with an amber icon, like the active tab. Long paths scroll sideways and keep the current note in view.
+- **Behaviour:** each crumb is a normal Trilium link, so click, Ctrl+click (new tab) and right-click work as usual. The bar updates when a note on the path is renamed or moved.
+- **Where things live:** the widget (`src/breadcrumbs.js`) only builds the markup. The colours and shapes are in the theme CSS (`.habits-breadcrumbs`), so the bar always matches the theme.
+
+Options are labels on the **Breadcrumbs** note:
+
+| Label | Effect |
+| --- | --- |
+| `#position=top` | `top` (default), `center` (inside the note pane) or `bottom` |
+| `#maxCrumbWidth=250` | maximum width of one crumb in px; longer titles get an ellipsis |
+| `#hideHistory=true` | hide the back / forward buttons |
+| `#hideBorders=true` | no divider line under the bar |
+| `#globalDisable=true` | turn the bar off everywhere |
+
+Put `#breadcrumbsDisable` on any note to hide the bar on that note. These are the same labels as the breadcrumb widget it replaces, so **disable or delete your old breadcrumb widget note** to avoid two bars. To bring back Trilium's own bottom breadcrumb, remove the `.status-bar … > .breadcrumb` rule from the theme CSS.
+
+## Details
+
 The radii (18px cards, 12px controls, pill-shaped search), the soft card shadows, the outlined "ghost" secondary buttons and the amber primary buttons that lift on hover are all taken from the habit app's stylesheets.
 
 ## Install
@@ -41,8 +65,8 @@ The radii (18px cards, 12px controls, pill-shaped search), the soft card shadows
 
 1. Download [`dist/habits-theme.zip`](dist/habits-theme.zip).
 2. In Trilium, right-click any note (for example a "Themes" note) and choose **Import into note**.
-3. Untick **Safe import**. Safe import disables the `#customResourceProvider` labels, which leaves the theme working but on system fonts. If you leave it ticked, rename each font note's `disabled:customResourceProvider` label back to `customResourceProvider` afterwards.
-4. Go to **Options → Appearance → Theme** and pick **Habits Dark**.
+3. Untick **Safe import**. Safe import disables two kinds of labels: `#customResourceProvider` (no custom fonts) and `#widget` (no breadcrumb bar). The colours still work either way. If you leave it ticked, rename those `disabled:…` labels back to their original names afterwards.
+4. Go to **Options → Appearance → Theme** and pick **Habits Dark**, then reload Trilium (<kbd>Ctrl</kbd>+<kbd>R</kbd>) so the breadcrumb widget starts.
 
 ### Option B: push over ETAPI (good for development)
 
@@ -52,11 +76,11 @@ Create an ETAPI token in *Options → ETAPI*, then:
 TRILIUM_URL=https://notes.example.com TRILIUM_TOKEN=your-token npm run push
 ```
 
-This creates a `Habits Theme` note under the root, with the theme and font notes inside it. Every note carries a `#habitsTheme` label, so running `push` again updates them in place, including a copy you imported from the zip. Set `TRILIUM_PARENT_NOTE=<noteId>` to put it somewhere other than the root.
+This creates a `Habits Theme` note under the root, with the theme, breadcrumb widget and font notes inside it. Every note carries a `#habitsTheme` label, so running `push` again updates them in place, including a copy you imported from the zip. Set `TRILIUM_PARENT_NOTE=<noteId>` to put it somewhere other than the root.
 
 ### Option C: by hand
 
-Create a CSS code note, paste in [`src/habits-dark.css`](src/habits-dark.css), and add the labels `#appTheme="Habits Dark"` and `#appThemeBase=next-dark`. Upload the `fonts/*.woff2` files as file notes and give each one `#customResourceProvider=fonts/habits/<file name>`.
+Create a CSS code note, paste in [`src/habits-dark.css`](src/habits-dark.css), and add the labels `#appTheme="Habits Dark"` and `#appThemeBase=next-dark`. For the breadcrumb bar, create a JS frontend code note, paste in [`src/breadcrumbs.js`](src/breadcrumbs.js) and add `#widget` and `#position=top`. Upload the `fonts/*.woff2` files as file notes and give each one `#customResourceProvider=fonts/habits/<file name>`.
 
 ## Development
 
@@ -70,10 +94,11 @@ npm run screenshots     # demo note + PNGs in screenshots/ (needs Playwright)
 npm run build           # dist/habits-theme.zip + dist/habits-dark.css
 ```
 
-Run `npm run build` again after you change the CSS or fonts, so the zip stays current.
+Run `npm run build` again after you change the CSS, the widget or the fonts, so the zip stays current.
 
 ```
 src/habits-dark.css      the theme
+src/breadcrumbs.js       the breadcrumb bar widget (markup only; styled by the theme)
 fonts/                   Space Grotesk, Archivo, IBM Plex Mono (woff2, Latin) and their OFL licences
 scripts/theme.mjs        the theme's note tree (titles, types, labels), shared by push and build
 scripts/push.mjs         ETAPI installer and updater
