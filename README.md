@@ -1,6 +1,6 @@
 # Habits Dark: a Trilium theme
 
-A modern dark theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) that matches the look of my habit app (habit.mkalmutzke.com): warm charcoal surfaces, an amber accent, teal links, Space Grotesk titles, Archivo body text and IBM Plex Mono labels.
+A modern dark theme for [Trilium Notes](https://github.com/TriliumNext/Trilium): warm charcoal surfaces, an amber accent, teal links, Space Grotesk titles, Archivo body text and IBM Plex Mono labels.
 
 ![Habits Dark: a text note](screenshots/note.png)
 
