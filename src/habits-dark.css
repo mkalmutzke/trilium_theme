@@ -612,6 +612,76 @@ body {
     outline-offset: 2px;
 }
 
+/* ------------------------------------------------------------------ */
+/* Blur mode (the "Blur mode" script, src/blur-mode.js)                */
+/* ------------------------------------------------------------------ */
+
+/* Everything around the note blurs; the note text itself stays sharp so
+   you can keep writing. */
+body.habits-blur :is(
+    #left-pane .tree-wrapper,
+    .tab-row-widget .note-tab .note-tab-title,
+    .note-title-widget,
+    .note-icon-widget,
+    .note-badges,
+    .title-details,
+    .habits-breadcrumbs-trail,
+    #right-pane,
+    .status-bar-main-row,
+    .note-list,
+    .note-tooltip,
+    .quick-search .dropdown-menu,
+    .recent-changes-dialog .modal-body,
+    .jump-to-note-dialog .modal-body
+) {
+    filter: blur(var(--habits-blur-strength, 8px));
+    user-select: none;
+    transition: filter 200ms var(--habits-ease-out);
+}
+
+/* Elements return smoothly when blur mode is turned off. */
+:is(
+    #left-pane .tree-wrapper,
+    .note-title-widget,
+    .habits-breadcrumbs-trail,
+    #right-pane,
+    .status-bar-main-row
+) {
+    transition: filter 200ms var(--habits-ease-out);
+}
+
+/* The eye toggle: a round icon button, amber while blur mode is on. */
+.habits-breadcrumbs-blur-button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--habits-line-soft);
+    border-radius: 50%;
+    background: var(--habits-surface-2);
+    color: var(--habits-ink-soft);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.habits-breadcrumbs-blur-button[hidden] {
+    display: none;
+}
+
+.habits-breadcrumbs-blur-button:hover {
+    color: var(--habits-ink);
+    border-color: var(--habits-line);
+}
+
+.habits-breadcrumbs-blur-button.active {
+    color: var(--habits-amber);
+    border-color: color-mix(in srgb, var(--habits-amber) 55%, var(--habits-line));
+    background: color-mix(in srgb, var(--habits-amber) 14%, var(--habits-surface-2));
+    box-shadow: 0 0 12px -4px var(--habits-amber);
+}
+
 /* Cards / dialogs: the app's 18px card radius and soft drop shadow. */
 .modal .modal-content {
     border-radius: var(--habits-radius);

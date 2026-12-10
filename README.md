@@ -55,6 +55,22 @@ Options are labels on the **Breadcrumbs** note:
 
 Put `#breadcrumbsDisable` on any note to hide the bar on that note. These are the same labels as the breadcrumb widget it replaces, so **disable or delete your old breadcrumb widget note** to avoid two bars. To bring back Trilium's own bottom breadcrumb, remove the `.status-bar … > .breadcrumb` rule from the theme CSS.
 
+## Blur mode
+
+![Blur mode on](screenshots/blur.png)
+
+**One click to blur everything around the note you're writing.** The eye button at the right end of the breadcrumb bar (or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>) turns it on or off.
+
+- **What blurs:** the note tree, tab titles, the note title and its date line, the breadcrumb trail, the side panel, the status bar, child-note lists, link previews, and the results in quick search, recent changes and *Jump to note*.
+- **What stays sharp:** the note text, so you can keep writing.
+- **Window title:** the window or browser tab title shows only "Trilium Notes" while blur mode is on.
+- **While it's on:** the eye button turns amber.
+- **Saved per device:** the setting is stored on each device in `localStorage`, so turning it on at work doesn't turn it on at home.
+
+Options are labels on the **Blur mode** note: `#blurStrength=8` sets the blur radius in px, and `#blurShortcut=ctrl+alt+b` sets the shortcut (`none` turns it off). The effect is in the theme CSS (`body.habits-blur`), and the script (`src/blur-mode.js`) only switches it on and off.
+
+Blur mode is a privacy screen against people looking over your shoulder. It is not access control: the notes are still there for anyone who can use the computer. The idea comes from the blur mode of [Nriver/privacy-mode](https://github.com/Nriver/privacy-mode). This is a separate, much smaller implementation of that one feature, with no lock screen, password or auto-lock.
+
 ## Details
 
 The radii (18px cards, 12px controls, pill-shaped search), the soft card shadows, the outlined "ghost" secondary buttons and the amber primary buttons that lift on hover are all taken from the habit app's stylesheets.
@@ -65,8 +81,8 @@ The radii (18px cards, 12px controls, pill-shaped search), the soft card shadows
 
 1. Download [`dist/habits-theme.zip`](dist/habits-theme.zip).
 2. In Trilium, right-click any note (for example a "Themes" note) and choose **Import into note**.
-3. Untick **Safe import**. Safe import disables two kinds of labels: `#customResourceProvider` (no custom fonts) and `#widget` (no breadcrumb bar). The colours still work either way. If you leave it ticked, rename those `disabled:…` labels back to their original names afterwards.
-4. Go to **Options → Appearance → Theme** and pick **Habits Dark**, then reload Trilium (<kbd>Ctrl</kbd>+<kbd>R</kbd>) so the breadcrumb widget starts.
+3. Untick **Safe import**. Safe import disables three kinds of labels: `#customResourceProvider` (no custom fonts), `#widget` (no breadcrumb bar) and `#run` (no blur mode). The colours still work either way. If you leave it ticked, rename those `disabled:…` labels back to their original names afterwards.
+4. Go to **Options → Appearance → Theme** and pick **Habits Dark**, then reload Trilium (<kbd>Ctrl</kbd>+<kbd>R</kbd>) so the breadcrumb widget and blur mode start.
 
 ### Option B: push over ETAPI (good for development)
 
@@ -76,11 +92,11 @@ Create an ETAPI token in *Options → ETAPI*, then:
 TRILIUM_URL=https://notes.example.com TRILIUM_TOKEN=your-token npm run push
 ```
 
-This creates a `Habits Theme` note under the root, with the theme, breadcrumb widget and font notes inside it. Every note carries a `#habitsTheme` label, so running `push` again updates them in place, including a copy you imported from the zip. Set `TRILIUM_PARENT_NOTE=<noteId>` to put it somewhere other than the root.
+This creates a `Habits Theme` note under the root, with the theme, breadcrumb widget, blur mode script and font notes inside it. Every note carries a `#habitsTheme` label, so running `push` again updates them in place, including a copy you imported from the zip. Set `TRILIUM_PARENT_NOTE=<noteId>` to put it somewhere other than the root.
 
 ### Option C: by hand
 
-Create a CSS code note, paste in [`src/habits-dark.css`](src/habits-dark.css), and add the labels `#appTheme="Habits Dark"` and `#appThemeBase=next-dark`. For the breadcrumb bar, create a JS frontend code note, paste in [`src/breadcrumbs.js`](src/breadcrumbs.js) and add `#widget` and `#position=top`. Upload the `fonts/*.woff2` files as file notes and give each one `#customResourceProvider=fonts/habits/<file name>`.
+Create a CSS code note, paste in [`src/habits-dark.css`](src/habits-dark.css), and add the labels `#appTheme="Habits Dark"` and `#appThemeBase=next-dark`. For the breadcrumb bar, create a JS frontend code note, paste in [`src/breadcrumbs.js`](src/breadcrumbs.js) and add `#widget` and `#position=top`. For blur mode, create a JS frontend code note with [`src/blur-mode.js`](src/blur-mode.js) and add `#run=frontendStartup`. Upload the `fonts/*.woff2` files as file notes and give each one `#customResourceProvider=fonts/habits/<file name>`.
 
 ## Development
 
@@ -99,6 +115,7 @@ Run `npm run build` again after you change the CSS, the widget or the fonts, so 
 ```
 src/habits-dark.css      the theme
 src/breadcrumbs.js       the breadcrumb bar widget (markup only; styled by the theme)
+src/blur-mode.js         blur mode on/off, saved per device (the effect is in the theme CSS)
 fonts/                   Space Grotesk, Archivo, IBM Plex Mono (woff2, Latin) and their OFL licences
 scripts/theme.mjs        the theme's note tree (titles, types, labels), shared by push and build
 scripts/push.mjs         ETAPI installer and updater

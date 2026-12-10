@@ -13,6 +13,9 @@
  *   #globalDisable=true           turn the bar off everywhere
  * Label on any note:
  *   #breadcrumbsDisable           no bar on that note
+ *
+ * The eye button at the right end toggles Habits Blur Mode (the "Blur mode" note); it only
+ * shows when that script is running.
  */
 const position = api.startNote.getLabelValue('position') ?? 'top'
 
@@ -23,6 +26,9 @@ const TEMPLATE = `
         <button type="button" class="habits-breadcrumbs-history-button bx bx-right-arrow-alt" data-direction="forward" title="Go forward" aria-label="Go forward"></button>
     </div>
     <nav class="habits-breadcrumbs-trail" aria-label="Note path"></nav>
+    <div class="habits-breadcrumbs-actions">
+        <button type="button" class="habits-breadcrumbs-blur-button bx bx-show" hidden></button>
+    </div>
 </div>`
 
 // Layout only, so the bar still works with another theme; colours come from the theme.
@@ -31,6 +37,7 @@ const BASE_CSS = `
 .habits-breadcrumbs-history { display: inline-flex; flex: none; gap: 4px; }
 .habits-breadcrumbs-trail { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .habits-breadcrumbs-trail::-webkit-scrollbar { display: none; }
+.habits-breadcrumbs-actions { display: inline-flex; flex: none; margin-inline-start: auto; }
 .habits-crumb { display: inline-flex; flex: none; min-width: 0; }
 .habits-crumb a { display: inline-flex; align-items: center; gap: 6px; max-width: var(--habits-crumb-max-width, 250px); overflow: hidden; white-space: pre; text-overflow: ellipsis; }
 `
@@ -65,6 +72,11 @@ class HabitsBreadcrumbsWidget extends api.NoteContextAwareWidget {
             if (event.currentTarget.dataset.direction === 'back') window.history.back()
             else window.history.forward()
         })
+        this.$blurButton = this.$widget.find('.habits-breadcrumbs-blur-button')
+        this.$blurButton.on('click', () => window.habitsBlur?.toggle())
+        this.onBlurChange = () => this.updateBlurButton()
+        window.addEventListener('habits-blur-change', this.onBlurChange)
+        this.updateBlurButton()
         this.cssBlock(BASE_CSS)
         this.updateOptions()
         return this.$widget
@@ -118,6 +130,18 @@ class HabitsBreadcrumbsWidget extends api.NoteContextAwareWidget {
         const changed = titles.some((title, i) => title !== this.titles[i])
             || (loadResults?.getBranchRows?.().length ?? 0) > 0
         if (changed) await this.refresh()
+    }
+
+    updateBlurButton() {
+        const blur = window.habitsBlur
+        this.$blurButton.prop('hidden', !blur)
+        if (!blur) return
+        const label = blur.enabled ? 'Turn blur mode off' : 'Turn blur mode on'
+        this.$blurButton
+            .toggleClass('bx-show', !blur.enabled)
+            .toggleClass('bx-low-vision', blur.enabled)
+            .toggleClass('active', blur.enabled)
+            .attr({ title: label, 'aria-label': label, 'aria-pressed': String(blur.enabled) })
     }
 
     updateOptions() {

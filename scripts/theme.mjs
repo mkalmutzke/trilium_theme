@@ -69,6 +69,19 @@ export function themeNotes() {
         ],
       },
       {
+        key: 'blur',
+        title: 'Blur mode',
+        type: 'code',
+        mime: 'application/javascript;env=frontend',
+        content: readFileSync(new URL('src/blur-mode.js', root), 'utf8'),
+        attributes: [
+          { type: 'label', name: 'run', value: 'frontendStartup' },
+          { type: 'label', name: 'blurStrength', value: '8' },
+          { type: 'label', name: 'blurShortcut', value: 'ctrl+alt+b' },
+          { type: 'label', name: 'iconClass', value: 'bx bx-low-vision' },
+        ],
+      },
+      {
         key: 'fonts',
         title: 'Fonts',
         type: 'book',
