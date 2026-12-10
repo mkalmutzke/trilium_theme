@@ -1,0 +1,17 @@
+{
+  "name": "trilium-habits-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Habits Dark – a Trilium Notes theme in the style of habit.mkalmutzke.com",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "push": "node scripts/push.mjs",
+    "trilium:start": "docker run -d --name trilium-theme-dev -p 8080:8080 triliumnext/trilium:latest",
+    "trilium:setup": "node scripts/trilium-setup.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  }
+}
