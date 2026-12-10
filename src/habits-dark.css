@@ -1,0 +1,743 @@
+/*
+ * Habits Dark — a Trilium theme in the style of habit.mkalmutzke.com
+ *
+ * Note labels (set on this CSS code note):
+ *   #appTheme="Habits Dark"
+ *   #appThemeBase=next-dark
+ *
+ * Built on top of the TriliumNext ("Modern") dark theme: this file only
+ * re-maps its variables to the habit app's design tokens and adds a few
+ * signature touches (amber accent, warm glow, Space Grotesk titles).
+ *
+ * Fonts are served from the font notes that ship with the theme
+ * (#customResourceProvider=fonts/…). If they are missing, everything falls
+ * back to the system fonts.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Fonts                                                               */
+/* ------------------------------------------------------------------ */
+
+/* "../../../custom/…" also works when Trilium runs under a sub-path. */
+@font-face {
+    font-family: "Habits Space Grotesk";
+    src: url("../../../custom/fonts/habits/space-grotesk.woff2") format("woff2-variations"),
+         url("../../../custom/fonts/habits/space-grotesk.woff2") format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Habits Archivo";
+    src: url("../../../custom/fonts/habits/archivo.woff2") format("woff2-variations"),
+         url("../../../custom/fonts/habits/archivo.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Habits Archivo";
+    src: url("../../../custom/fonts/habits/archivo-italic.woff2") format("woff2-variations"),
+         url("../../../custom/fonts/habits/archivo-italic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Habits Plex Mono";
+    src: url("../../../custom/fonts/habits/ibm-plex-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Habits Plex Mono";
+    src: url("../../../custom/fonts/habits/ibm-plex-mono-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Habits Plex Mono";
+    src: url("../../../custom/fonts/habits/ibm-plex-mono-500.woff2") format("woff2");
+    font-weight: 500 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (same names and values as the habit app)              */
+/* ------------------------------------------------------------------ */
+
+:root,
+#trilium-app {
+    --theme-style: dark;
+
+    --habits-font-display: "Habits Space Grotesk", "Space Grotesk", system-ui, sans-serif;
+    --habits-font-body: "Habits Archivo", "Archivo", system-ui, sans-serif;
+    --habits-font-mono: "Habits Plex Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+    /* Warm charcoal */
+    --habits-bg: #13120f;
+    --habits-bg-deep: #0f0e0c;
+    --habits-surface: #1c1a17;
+    --habits-surface-2: #171613;
+    --habits-surface-3: #23211d;
+    --habits-line: #2f2c27;
+    --habits-line-soft: #25231f;
+    --habits-ring: #6e6a64;
+
+    --habits-ink: #f1ede6;
+    --habits-ink-soft: #a39d93;
+    --habits-ink-faint: #8a857d;
+
+    --habits-amber: #c68a3d;
+    --habits-amber-hover: #d39a4f;
+    --habits-on-amber: #13120f;
+    --habits-teal: #4fa6c4;
+    --habits-success: #5fbf86;
+    --habits-coral: #ff7a59;
+    --habits-danger-text: #ff8d70;
+    --habits-gold: #f2c14e;
+    --habits-violet: #a796f7;
+
+    --habits-glow-warm: rgb(198 138 61 / 0.12);
+    --habits-glow-cool: rgb(214 120 90 / 0.05);
+
+    --habits-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -10px rgb(0 0 0 / 0.5);
+    --habits-shadow-pop: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 40px -14px rgb(0 0 0 / 0.7);
+    --habits-radius: 18px;
+    --habits-radius-control: 12px;
+    --habits-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Mapping onto the TriliumNext variables                              */
+/* ------------------------------------------------------------------ */
+
+:root,
+#trilium-app {
+    /* Type */
+    --main-font-family: var(--habits-font-body);
+    --tree-font-family: var(--habits-font-body);
+    --detail-font-family: var(--habits-font-body);
+    --monospace-font-family: var(--habits-font-mono);
+
+    /* Theme capabilities */
+    --allow-background-effects: false;
+    --native-titlebar-background: #13120f;
+    --native-titlebar-foreground: #f1ede6;
+
+    /* Base */
+    --main-background-color: var(--habits-surface);
+    --main-text-color: var(--habits-ink);
+    --handwriting-ink-color: var(--habits-ink);
+    --main-border-color: var(--habits-line);
+    --subtle-border-color: var(--habits-line-soft);
+    --dropdown-border-color: var(--habits-line);
+    --dropdown-item-icon-destructive-color: var(--habits-danger-text);
+    --form-error-text-color: var(--habits-danger-text);
+    --contextual-help-icon-color: var(--habits-teal);
+    --muted-text-color: var(--habits-ink-soft);
+    --accented-background-color: var(--habits-surface-3);
+    --more-accented-background-color: #2a2723;
+    --selection-background-color: rgb(198 138 61 / 0.38);
+    --root-background: var(--habits-bg);
+    --center-pane-border-radius: var(--habits-radius);
+
+    --tool-dialog-background-color: var(--habits-surface);
+    --tool-dialog-shadow-color: #000;
+
+    /* Command buttons: the habit app's primary amber button */
+    --cmd-button-background-color: var(--habits-amber);
+    --cmd-button-text-color: var(--habits-on-amber);
+    --cmd-button-hover-background-color: var(--habits-amber-hover);
+    --cmd-button-hover-text-color: var(--habits-on-amber);
+    --cmd-button-shadow-color: rgb(0 0 0 / 0.45);
+    --cmd-button-icon-color: var(--habits-on-amber);
+    --cmd-button-keyboard-shortcut-background: rgb(19 18 15 / 0.22);
+    --cmd-button-keyboard-shortcut-color: var(--habits-on-amber);
+    --cmd-button-disabled-opacity: 0.45;
+
+    --low-profile-button-active-background-color: rgb(198 138 61 / 0.18);
+    --low-profile-button-active-color: var(--habits-ink);
+
+    --button-group-background-color: var(--habits-surface-2);
+    --button-group-active-button-background-color: var(--habits-surface-3);
+    --button-group-active-button-color: var(--habits-ink);
+    --button-group-active-button-shadow-color: rgb(0 0 0 / 0.5);
+
+    --icon-button-hover-background: rgb(241 237 230 / 0.07);
+    --icon-button-hover-color: var(--habits-ink);
+    --opaque-icon-button-background: rgb(35 33 29 / 0.88);
+    --opaque-icon-button-hover-background-color: rgb(47 44 39 / 0.92);
+
+    /* Inputs (habit app: surface-2 field, ring outline, amber focus) */
+    --input-background-color: var(--habits-surface-2);
+    --input-text-color: var(--habits-ink);
+    --input-placeholder-color: var(--habits-ink-faint);
+    --input-selection-background: rgb(198 138 61 / 0.45);
+    --input-selection-text-color: var(--habits-ink);
+    --input-hover-background: #1a1916;
+    --input-hover-color: var(--habits-ink);
+    --input-focus-outline-color: var(--habits-amber);
+    --input-focus-background: var(--habits-surface-2);
+    --input-focus-color: var(--habits-ink);
+    --input-action-button-color: var(--habits-ink-soft);
+    --input-action-button-hover: var(--habits-ink);
+
+    --radio-checkbox-background: var(--habits-line);
+    --radio-checkbox-hover-background: var(--habits-ring);
+    --radio-checkbox-indicator-color: var(--habits-amber);
+
+    --select-focus-background: var(--habits-surface-3);
+    --select-group-heading-text-color: var(--habits-ink-faint);
+    --select-arrow-svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='transparent' stroke='%23a39d93' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>");
+
+    /* Links: the teal of the app's mono "eyebrow" labels */
+    --link-color: var(--habits-teal);
+    --link-hover-background: rgb(79 166 196 / 0.14);
+    --link-hover-color: #6fbcd6;
+    --link-selection-outline-color: rgb(79 166 196 / 0.55);
+
+    /* Hover / active items */
+    --hover-item-text-color: var(--habits-ink);
+    --hover-item-background-color: rgb(241 237 230 / 0.06);
+    --hover-item-border-color: transparent;
+    --active-item-text-color: var(--habits-ink);
+    --active-item-background-color: rgb(198 138 61 / 0.22);
+    --active-item-border-color: transparent;
+
+    /* Menus, popups */
+    --menu-text-color: var(--habits-ink);
+    --menu-background-color: rgb(28 26 23 / 0.9);
+    --menu-background-color-no-backdrop: var(--habits-surface);
+    --menu-item-icon-color: var(--habits-ink-faint);
+    --menu-item-keyboard-shortcut-color: var(--habits-ink-faint);
+    --menu-item-arrow-color: var(--habits-ink-soft);
+    --menu-item-delimiter-color: var(--habits-line);
+    --menu-item-group-header-color: var(--habits-teal);
+    --menu-section-background-color: rgb(241 237 230 / 0.03);
+
+    --glass-background: rgb(28 26 23 / 0.92);
+    --glass-edge-color: rgb(241 237 230 / 0.1);
+    --glass-highlight-color: rgb(241 237 230 / 0.16);
+
+    --grouped-background-color: var(--habits-bg);
+    --grouped-card-background-color: var(--habits-surface);
+
+    /* Dialogs */
+    --modal-backdrop-color: #0a0908;
+    --modal-shadow-color: rgb(0 0 0 / 0.6);
+    --modal-border-color: var(--habits-line);
+    --modal-background-color: var(--habits-surface);
+    --modal-title-color: var(--habits-ink);
+    --modal-control-button-background: var(--habits-surface-3);
+    --modal-control-button-color: var(--habits-ink-soft);
+    --modal-control-button-hover-color: var(--habits-ink);
+    --modal-control-button-hover-background: var(--habits-line);
+    --modal-footer-background: var(--habits-surface-2);
+    --modal-footer-color: var(--habits-ink-soft);
+
+    --toast-background: rgb(35 33 29 / 0.94);
+    --toast-text-color: var(--habits-ink);
+    --toast-close-button-background: rgb(241 237 230 / 0.12);
+
+    /* Quick search */
+    --quick-search-background: var(--habits-surface-2);
+    --quick-search-color: var(--habits-ink-faint);
+    --quick-search-hover-background: #1a1916;
+    --quick-search-focus-border: var(--habits-amber);
+    --quick-search-focus-background: var(--habits-surface-2);
+    --quick-search-focus-color: var(--habits-ink);
+    --quick-search-result-content-background: var(--habits-bg);
+    --quick-search-result-highlight-color: var(--habits-gold);
+    --quick-search-result-fuzzy-highlight-color: var(--habits-amber-hover);
+
+    /* Note tree (left pane) */
+    --left-pane-collapsed-border-color: #000;
+    --left-pane-background-color: var(--habits-surface-2);
+    --left-pane-text-color: var(--habits-ink-soft);
+    --left-pane-icon-color: var(--habits-ink-faint);
+    --left-pane-item-hover-background: rgb(241 237 230 / 0.05);
+    --left-pane-item-selected-background: var(--habits-surface-3);
+    --left-pane-item-selected-color: var(--habits-ink);
+    /* The amber bar is the app's wordmark dot, stretched into a marker. */
+    --left-pane-item-selected-shadow: inset 3px 0 0 var(--habits-amber), inset 0 0 0 1px var(--habits-line), 0 1px 2px rgb(0 0 0 / 0.35);
+    --left-pane-item-action-button-background: rgb(241 237 230 / 0.14);
+    --left-pane-item-action-button-color: var(--habits-ink);
+    --left-pane-item-action-button-hover-background: var(--habits-amber);
+    --left-pane-peek-background: rgb(23 22 19 / 0.92);
+    --tree-item-dark-theme-min-color-lightness: 68;
+
+    /* Launcher (the app's page background) */
+    --launcher-pane-vert-background-color: var(--habits-bg);
+    --launcher-pane-vert-text-color: var(--habits-ink-faint);
+    --launcher-pane-vert-button-hover-color: var(--habits-ink);
+    --launcher-pane-vert-button-hover-background: rgb(241 237 230 / 0.07);
+    --launcher-pane-vert-button-hover-shadow: none;
+    --launcher-pane-vert-button-focus-outline-color: var(--habits-amber);
+
+    --launcher-pane-horiz-border-color: var(--habits-line-soft);
+    --launcher-pane-horiz-background-color: var(--habits-bg);
+    --launcher-pane-horiz-text-color: var(--habits-ink-faint);
+    --launcher-pane-horiz-button-hover-color: var(--habits-ink);
+    --launcher-pane-horiz-button-hover-background: rgb(241 237 230 / 0.07);
+    --launcher-pane-horiz-button-focus-outline-color: var(--habits-amber);
+
+    --global-menu-update-available-badge-background-color: var(--habits-success);
+    --global-menu-update-available-badge-color: var(--habits-on-amber);
+    --protected-session-active-icon-color: var(--habits-success);
+    --sync-status-error-pulse-color: var(--habits-coral);
+
+    --classic-toolbar-vert-layout-background-color: transparent;
+    --classic-toolbar-horiz-layout-background-color: var(--habits-surface);
+
+    /* Tabs: the habit app's segmented control (active = raised surface pill) */
+    --tab-close-button-hover-background: var(--habits-coral);
+    --tab-close-button-hover-color: var(--habits-on-amber);
+    --active-tab-background-color: var(--habits-surface);
+    --active-tab-hover-background-color: var(--habits-surface);
+    --active-tab-icon-color: var(--habits-amber);
+    --active-tab-text-color: var(--habits-ink);
+    --active-tab-shadow: 0 1px 2px rgb(0 0 0 / 0.3), inset 0 0 0 1px var(--habits-line);
+    --active-tab-dragging-shadow: var(--habits-shadow-pop);
+    --inactive-tab-background-color: transparent;
+    --inactive-tab-hover-background-color: rgb(241 237 230 / 0.05);
+    --inactive-tab-text-color: var(--habits-ink-faint);
+    --new-tab-button-color: var(--habits-ink-faint);
+    --new-tab-button-hover-background: rgb(241 237 230 / 0.08);
+    --new-tab-button-hover-color: var(--habits-ink);
+
+    /* Right pane, panels */
+    --right-pane-heading-color: var(--habits-teal);
+    --right-pane-background-color: var(--habits-surface);
+    --right-pane-item-hover-background: rgb(241 237 230 / 0.06);
+    --right-pane-item-hover-color: var(--habits-ink);
+    --right-pane-peek-background: rgb(28 26 23 / 0.94);
+    --bottom-panel-background-color: var(--habits-surface-2);
+    --bottom-panel-title-bar-background-color: var(--habits-surface-3);
+    --status-bar-border-color: var(--habits-line-soft);
+    --alert-bar-background: rgb(198 138 61 / 0.14);
+
+    --gutter-color: transparent;
+    --gutter-hover-color: var(--habits-amber);
+
+    --scrollbar-thumb-color: rgb(163 157 147 / 0.28);
+    --scrollbar-thumb-hover-color: rgb(163 157 147 / 0.5);
+
+    /* Badges, cards, note icons */
+    --badge-background-color: rgb(198 138 61 / 0.16);
+    --badge-text-color: var(--habits-amber-hover);
+    --note-icon-background-color: var(--habits-surface-3);
+    --note-icon-color: var(--habits-amber);
+    --note-icon-hover-background-color: var(--habits-line);
+    --promoted-attribute-card-background-color: var(--habits-surface-2);
+    --promoted-attribute-card-shadow: inset 0 0 0 1px var(--habits-line-soft);
+    --floating-button-background-color: rgb(35 33 29 / 0.92);
+    --floating-button-shadow-color: rgb(0 0 0 / 0.5);
+
+    --card-background-color: var(--habits-surface-2);
+    --card-background-hover-color: var(--habits-surface-3);
+    --card-border-color: var(--habits-line-soft);
+    --card-box-shadow: var(--habits-shadow-card);
+
+    /* Text-note content */
+    --inline-code-background-color: rgb(241 237 230 / 0.06);
+    --inline-code-border-color: var(--habits-line);
+    --inline-code-hover-background-color: rgb(241 237 230 / 0.1);
+    --code-block-box-shadow: inset 0 0 0 1px var(--habits-line-soft);
+    --text-note-table-header-background: var(--habits-surface-3);
+
+    --ck-editor-toolbar-button-on-background: rgb(198 138 61 / 0.22);
+    --ck-editor-toolbar-button-on-color: var(--habits-amber-hover);
+    --ck-editor-toolbar-button-on-shadow: none;
+    --ck-editor-toolbar-dropdown-button-open-background: rgb(241 237 230 / 0.06);
+    --ck-editor-widget-selection-color: var(--habits-amber);
+
+    /* Note lists */
+    --note-list-view-icon-color: var(--habits-ink-faint);
+    --note-list-view-content-background: var(--habits-bg);
+
+    /* Tooltips */
+    --tooltip-background-color: rgb(35 33 29 / 0.94);
+    --tooltip-foreground-color: var(--habits-ink);
+    --tooltip-shadow-color: rgb(0 0 0 / 0.45);
+    --tooltip-border-radius: 8px;
+    --note-tooltip-background-color: rgb(28 26 23 / 0.92);
+
+    /* Help */
+    --help-card-heading-color: var(--habits-teal);
+    --help-kbd-shortcut-color: var(--habits-ink);
+    --help-kbd-shortcut-background: var(--habits-surface-3);
+    --help-kbd-shortcut-border: var(--habits-line);
+    --help-code-background: var(--habits-surface-3);
+
+    /* Calendar (day notes widget + calendar collection) */
+    --calendar-weekday-labels-color: var(--habits-ink-faint);
+    --calendar-day-hover-background: rgb(198 138 61 / 0.22);
+    --calendar-day-highlight-background: rgb(79 166 196 / 0.22);
+    --calendar-day-selected-background: var(--habits-amber);
+    --calendar-day-selected-color: var(--habits-on-amber);
+    --calendar-coll-event-background-color: var(--habits-surface-3);
+    --calendar-coll-event-text-color: var(--habits-ink);
+    --calendar-coll-today-background-color: rgb(198 138 61 / 0.06);
+
+    /* Timeline */
+    --timeline-bullet-color: var(--habits-ring);
+    --timeline-bullet-hover-color: var(--habits-amber);
+    --timeline-connector-color: var(--habits-line);
+    --timeline-connector-active-color: var(--habits-ring);
+
+    /* Task checkboxes: "done" is the habit app's check-in green */
+    --task-checkbox-without-state-background: var(--habits-line);
+    --task-checkbox-without-state-hover-background: var(--habits-ring);
+    --task-checkbox-with-state-background: var(--habits-surface-3);
+    --task-checkbox-done-color: var(--habits-success);
+    --task-checkbox-done-hover-color: #78d29c;
+    --task-checkbox-unknown-state-color: var(--habits-coral);
+    --task-checkbox-glyph-color: var(--habits-on-amber);
+
+    /* Saved-search syntax + backend log, in the app's palette */
+    --search-label-color: var(--habits-teal);
+    --search-relation-color: var(--habits-violet);
+    --search-negation-color: var(--habits-coral);
+    --search-property-color: var(--habits-success);
+    --search-keyword-color: var(--habits-amber-hover);
+    --search-string-color: var(--habits-gold);
+    --log-warning-color: var(--habits-gold);
+    --log-error-color: var(--habits-coral);
+    --log-status-success-color: var(--habits-success);
+}
+
+/* ------------------------------------------------------------------ */
+/* Signature touches                                                    */
+/* ------------------------------------------------------------------ */
+
+/* The habit app's background: warm charcoal with a soft amber glow top
+   right and a faint coral glow bottom left. */
+body #root-widget {
+    background:
+        radial-gradient(70vmax 60vmax at 95% -10%, var(--habits-glow-warm), transparent 65%),
+        radial-gradient(60vmax 50vmax at -10% 110%, var(--habits-glow-cool), transparent 65%),
+        var(--habits-bg);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01" 0;
+}
+
+/* Titles and headings in Space Grotesk, tight like the app's h1. */
+.note-title-widget input.note-title,
+.ck-content :is(h1, h2, h3, h4, h5, h6):not(.excalidraw *),
+.note-detail-readonly-text-content :is(h2, h3, h4, h5, h6),
+.modal-title,
+.options-section h4,
+.note-book-title,
+.note-book-card .note-book-header .note-book-title {
+    font-family: var(--habits-font-display);
+    letter-spacing: -0.015em;
+}
+
+.note-title-widget input.note-title {
+    font-weight: 600;
+}
+
+.ck-content :is(h2, h3):not(.excalidraw *) {
+    font-weight: 600;
+}
+
+.ck-content :is(h4, h5, h6):not(.excalidraw *) {
+    font-weight: 500;
+}
+
+.ck-content h2:not(.excalidraw *) {
+    letter-spacing: -0.02em;
+}
+
+/* Tabs and modal titles read like the app's segmented control labels. */
+.note-tab .note-tab-title,
+.modal-title {
+    font-family: var(--habits-font-display);
+    font-weight: 500;
+}
+
+.note-tab[active] .note-tab-title {
+    font-weight: 600;
+}
+
+/* Note tree: hierarchy guides. Every expanded note draws a thin line down
+   from its chevron along its children; the branch that holds the selected
+   note is traced in amber. The indent grows from 10px to 18px so the line
+   sits right under the parent's chevron (16px in) without touching the
+   children's row backgrounds. */
+:is(#left-pane, .tree-popup-sidebar) ul.fancytree-container ul {
+    --habits-tree-indent: 18px;
+    position: relative;
+    padding-inline-start: var(--habits-tree-indent);
+}
+
+:is(#left-pane, .tree-popup-sidebar) ul.fancytree-container ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 10px;
+    inset-inline-start: 15px;
+    width: 1px;
+    border-radius: 1px;
+    background: var(--habits-tree-guide, #45413a);
+    pointer-events: none;
+}
+
+:is(#left-pane, .tree-popup-sidebar) ul.fancytree-container ul:has(.fancytree-active)::before {
+    --habits-tree-guide: rgb(198 138 61 / 0.85);
+}
+
+/* ------------------------------------------------------------------ */
+/* Breadcrumbs (the Habits Breadcrumbs widget, src/breadcrumbs.js)     */
+/* ------------------------------------------------------------------ */
+
+/* Trilium's own breadcrumb in the bottom status bar: replaced by the
+   breadcrumb bar at the top. */
+.status-bar .status-bar-main-row > .breadcrumb {
+    display: none !important;
+}
+
+/* The bar: quiet, like the habit app's sticky header line. */
+.habits-breadcrumbs {
+    padding: 8px 14px;
+    min-height: 46px;
+    border-bottom: 1px solid var(--habits-line-soft);
+    color: var(--habits-ink-soft);
+    font-family: var(--habits-font-body);
+    font-size: 0.9rem;
+    contain: none;
+}
+
+.habits-breadcrumbs.habits-breadcrumbs-bottom {
+    border-bottom: 0;
+    border-top: 1px solid var(--habits-line-soft);
+}
+
+.habits-breadcrumbs.borderless {
+    border: 0;
+}
+
+/* Back / forward: the app's round icon buttons. */
+.habits-breadcrumbs-history-button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--habits-line-soft);
+    border-radius: 50%;
+    background: var(--habits-surface-2);
+    color: var(--habits-ink-soft);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+}
+
+.habits-breadcrumbs-history-button:hover {
+    color: var(--habits-ink);
+    border-color: var(--habits-line);
+}
+
+/* Crumbs: pills like the app's segmented control. */
+.habits-crumb a,
+.habits-crumb a.tn-link {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--habits-surface-2);
+    box-shadow: inset 0 0 0 1px var(--habits-line-soft);
+    color: var(--habits-ink-soft);
+    line-height: 1.35;
+    text-decoration: none;
+    transition: transform 150ms var(--habits-ease-out), color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.habits-crumb a .bx {
+    color: var(--habits-ink-faint);
+    font-size: 1rem;
+}
+
+.habits-crumb a:hover {
+    color: var(--habits-ink);
+    background: var(--habits-surface-3);
+    box-shadow: inset 0 0 0 1px var(--habits-line);
+    text-decoration: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .habits-crumb a:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.habits-crumb-root a {
+    padding-inline: 8px;
+}
+
+/* The current note: the raised "active" pill, Space Grotesk, amber icon. */
+.habits-crumb-current a,
+.habits-crumb-current a.tn-link {
+    background: var(--habits-surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), inset 0 0 0 1px var(--habits-ring);
+    color: var(--habits-ink);
+    font-family: var(--habits-font-display);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+
+.habits-crumb-current a .bx {
+    color: var(--habits-amber);
+}
+
+.habits-crumb-separator {
+    flex: none;
+    color: var(--habits-ink-faint);
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.habits-breadcrumbs :is(a, button):focus-visible {
+    outline: 2px solid var(--habits-amber);
+    outline-offset: 2px;
+}
+
+/* Cards / dialogs: the app's 18px card radius and soft drop shadow. */
+.modal .modal-content {
+    border-radius: var(--habits-radius);
+    box-shadow: var(--habits-shadow-pop);
+}
+
+.note-book-card,
+.dashboard-widget {
+    border: 1px solid var(--card-border-color);
+    border-radius: 14px;
+}
+
+.dropdown-menu,
+.tn-dropdown-menu {
+    border-radius: 14px;
+}
+
+/* Command buttons: amber, rounded, Space Grotesk, the lift on hover. */
+button.btn.btn-primary,
+button.btn.btn-secondary,
+button.btn.btn-sm:not(.select-button, .tn-low-profile),
+button.btn.btn-success {
+    border-radius: var(--habits-radius-control);
+    font-family: var(--habits-font-display);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+/* Secondary buttons are the app's ghost buttons: outlined, quiet. */
+button.btn.btn-secondary,
+button.btn.btn-sm:not(.select-button, .tn-low-profile, .btn-primary, .btn-success) {
+    --cmd-button-background-color: transparent;
+    --cmd-button-text-color: var(--habits-ink-soft);
+    --cmd-button-hover-background-color: rgb(241 237 230 / 0.04);
+    --cmd-button-hover-text-color: var(--habits-ink);
+    --cmd-button-icon-color: currentColor;
+    box-shadow: inset 0 0 0 1px var(--habits-line);
+    font-weight: 500;
+}
+
+button.btn.btn-secondary:hover,
+button.btn.btn-sm:not(.select-button, .tn-low-profile, .btn-primary, .btn-success):hover {
+    box-shadow: inset 0 0 0 1px var(--habits-ink-faint);
+}
+
+button.btn.btn-success {
+    --cmd-button-background-color: var(--habits-success);
+    --cmd-button-hover-background-color: #74cc98;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    button.btn.btn-primary:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px -12px var(--habits-amber);
+    }
+}
+
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: var(--habits-amber);
+}
+
+/* Inputs: the app's text field (surface-2, visible ring, 12px corners). */
+:is(input.form-control, textarea.form-control, select.form-select):not(.note-title, .input-group *) {
+    border-radius: var(--habits-radius-control);
+    box-shadow: inset 0 0 0 1px var(--habits-line);
+}
+
+/* Quick search: the pill shape of the app's segmented control. */
+.quick-search .search-string,
+.quick-search input {
+    border-radius: 999px;
+}
+
+/* Small mono "eyebrow" labels, like "03 / Experience" on the CV site. */
+.ribbon-tab-title,
+.right-pane-heading,
+#right-pane .card-header-title,
+.toc-widget .title,
+.note-detail-book .note-list-title,
+.attribute-list .attr-label,
+.tn-section-heading {
+    font-family: var(--habits-font-mono);
+    letter-spacing: 0.02em;
+}
+
+/* Text notes */
+.ck-content hr {
+    border: none;
+    height: 1px;
+    background: var(--habits-line);
+}
+
+.ck-content pre,
+.ck-content code,
+.ck-content kbd {
+    font-family: var(--habits-font-mono);
+}
+
+.ck-content pre {
+    border-radius: 14px;
+    background: var(--habits-bg-deep);
+}
+
+.ck-content .todo-list .todo-list__label > input[type="checkbox"]:checked::before,
+.ck-content .todo-list input[type="checkbox"]:checked::before {
+    background-color: var(--habits-success) !important;
+    border-color: var(--habits-success) !important;
+}
+
+.ck-content .todo-list li:has(> label input:checked) > label .todo-list__label__description,
+.ck-content .todo-list li:has(input:checked) .todo-list__label__description {
+    color: var(--habits-ink-faint);
+}
+
+/* Admonitions in the app's semantic palette */
+.ck-content .admonition.note { --accent-color: var(--habits-teal); }
+.ck-content .admonition.tip { --accent-color: var(--habits-success); }
+.ck-content .admonition.important { --accent-color: var(--habits-violet); }
+.ck-content .admonition.caution { --accent-color: var(--habits-coral); }
+.ck-content .admonition.warning { --accent-color: var(--habits-gold); }
+
+/* "Reduce motion": no lifting or glowing transitions. */
+@media (prefers-reduced-motion: reduce) {
+    button.btn {
+        transition: none !important;
+        transform: none !important;
+    }
+}
